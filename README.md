@@ -14,6 +14,6 @@ Avant chaque envoi : `python3 verifier.py`.
 
 ## Mokka
 
-Dans `mokka/`, une petite appli à part (gratitudes, élans, mini-jeu), en deux propositions : `carnet.html` (stickers photo) et `maison.html` (chat dessiné). Les textes sont dans `mokka/mokka.js`. Après une modification, changer le numéro `mokka-1` dans `mokka/sw.js`.
+Dans `mokka/`, une petite appli à part : un mot du chat chaque jour, un carnet de mercis, un album de stickers et un mini-jeu. Les textes sont dans `mokka/mokka.js`. Après une modification, augmenter le numéro `mokka-2` dans `mokka/sw.js`.
 
-Installation : ouvrir https://mokkafitz.github.io/Bobine/mokka/carnet.html ou https://mokkafitz.github.io/Bobine/mokka/maison.html dans Safari, puis Partager, « Sur l’écran d’accueil ». Les mercis et la photo restent sur le téléphone.
+Installation : ouvrir https://mokkafitz.github.io/Bobine/mokka/ dans Safari, puis Partager, « Sur l’écran d’accueil ». Les mercis et la photo restent sur le téléphone.

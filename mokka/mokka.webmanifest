@@ -1,22 +1,23 @@
 {
- "id": "./carnet",
- "name": "Mokka, le carnet",
+ "id": "./",
+ "name": "Mokka",
  "short_name": "Mokka",
+ "description": "Un petit mot de Mokka chaque jour.",
  "lang": "fr",
- "start_url": "./carnet.html",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#6b43a8",
- "theme_color": "#6b43a8",
+ "background_color": "#c9b2f7",
+ "theme_color": "#c9b2f7",
  "icons": [
   {
-   "src": "a192.png",
+   "src": "icone-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "a512.png",
+   "src": "icone-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any maskable"
