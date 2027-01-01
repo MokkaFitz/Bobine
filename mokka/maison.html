@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Mokka à la maison</title>
+<meta name="claude:search" content="Petit monde illustré pour téléphone : le chat roux Mokka vit sur sa couette moutarde, au rythme du jour et de la nuit. On le caresse, la radio donne un élan, le bocal garde les mercis et la télé lance un jeu de course dans les feuilles mortes. Un tamagotchi tout doux, sans rien à perdre.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1d7d7c">
+<link rel="manifest" href="maison.webmanifest"><link rel="apple-touch-icon" href="b180.png"><link rel="icon" href="b192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mokka"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:Mochiy;src:url(mochiy-pop-one.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--encre:#3b1f1a;--papier:#fff6e4;--mur:#2a9490;--mur2:#238380;--ciel1:#7fd0ee;--ciel2:#d8f3f4;--bois:#a9683b;--bois2:#7c4526;--lit:#eab03a;--lit2:#d3962a;--ombre:0;--col1:#d9772e;--col2:#b4552a}
+body[data-h=matin]{--ciel1:#ffb59a;--ciel2:#ffe9b8}
+body[data-h=soir]{--ciel1:#8e4f8f;--ciel2:#ff9c6e;--mur:#267b7d;--mur2:#1f6a6d;--ombre:.1}
+body[data-h=nuit]{--ciel1:#131a47;--ciel2:#3f3a86;--mur:#1b5660;--mur2:#164852;--ombre:.27;--col1:#4a3566;--col2:#362a57}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--mur);color:var(--encre);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation}
+h1,h2{font-family:Mochiy,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#piece{position:fixed;inset:0;width:100%;height:100%}
+#piece text{font:700 15px Nunito,sans-serif;fill:var(--encre);text-anchor:middle}
+#piece [role=button]{cursor:pointer;outline:none}#piece [role=button]:focus-visible .lab{stroke:#fff;stroke-width:3}
+.lab{fill:var(--papier)}
+header{position:fixed;inset:calc(10px + env(safe-area-inset-top)) 18px auto;display:flex;justify-content:space-between;align-items:center;color:#fff;max-width:560px;margin:auto;pointer-events:none}
+header h1{font-size:25px;text-shadow:0 2px 0 #3b1f1a88}
+#son{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:var(--papier);display:grid;place-items:center;padding:0}#son svg{width:24px;fill:none;stroke:var(--encre);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#bulle{position:fixed;left:0;right:0;margin:auto;width:min(354px,calc(100% - 36px));background:var(--papier);border-radius:26px;padding:13px 18px 15px;text-align:left;box-shadow:0 5px 0 #3b1f1a40}
+#bulle::after{content:"";position:absolute;bottom:-17px;left:50%;border:10px solid transparent;border-top:18px solid var(--papier);border-bottom:0;transform:skewX(-14deg)}
+#bulle b{display:block;font:400 14px/1.2 Mochiy,sans-serif;color:#b53a22;margin-bottom:4px}#bulle span{display:block;text-wrap:pretty}
+#bulle.la{animation:la .35s cubic-bezier(.3,1.6,.5,1)}@keyframes la{from{transform:scale(.8);opacity:.2}}
+/* Mokka */
+.queue{transform-origin:292px 772px;animation:queue 3.4s ease-in-out infinite}@keyframes queue{50%{transform:rotate(9deg)}}
+.corps{transform-origin:195px 806px;animation:souffle 3.2s ease-in-out infinite}@keyframes souffle{50%{transform:scaleY(1.025)}}
+.tete{transform-origin:195px 720px;animation:tete 6s ease-in-out infinite;transition:transform .3s}@keyframes tete{50%{transform:rotate(1.6deg) translateY(1.5px)}}
+.ouverts{transform-origin:195px 668px;animation:cligne 4.6s infinite}@keyframes cligne{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
+.fermes{display:none}.dodo .ouverts,.heureux .ouverts{display:none}.dodo .fermes,.heureux .fermes{display:block}
+.heureux .tete{animation:calin .45s ease-in-out infinite}@keyframes calin{50%{transform:rotate(-5deg) translateY(3px)}}
+.zz{display:none}.dodo .zz{display:block}.zz text{fill:#fff!important;font:400 26px Mochiy!important;animation:zz 3s infinite;opacity:0}.zz text+text{animation-delay:1s}.zz text+text+text{animation-delay:2s}@keyframes zz{30%{opacity:1}to{opacity:0;transform:translate(18px,-44px)}}
+.ondes{opacity:0}.joue .ondes{opacity:1}.joue #poste{animation:radio .3s 9 alternate;transform-origin:98px 545px}@keyframes radio{to{transform:scale(1.03,.97)}}
+.etoiles{opacity:0}[data-h=nuit] .etoiles{opacity:1}[data-h=nuit] .soleil{fill:#fff3cf}
+.c{position:fixed;width:28px;fill:#e2492f;stroke:#fff6e4;stroke-width:2;pointer-events:none;animation:vole 1.2s ease-out forwards;z-index:3}@keyframes vole{to{transform:translate(var(--x),-170px) rotate(var(--a));opacity:0}}
+/* Bocal */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88%;background:var(--papier);color:var(--encre);border-radius:30px 30px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#2b1210a0}dialog[open]{animation:monte .3s ease-out}@keyframes monte{from{transform:translateY(40%)}}
+.in{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:12px}.haut h2{font-size:25px}
+.x{width:44px;height:44px;border-radius:50%;background:#f2dcb4;font-size:24px;line-height:1;flex:none}
+form{display:grid;gap:10px;margin:14px 0 18px}input{width:100%;height:54px;border:2px solid var(--encre);border-radius:16px;padding:0 14px;background:#fff;user-select:text;-webkit-user-select:text}input::placeholder{color:#7c625a;opacity:1}
+.gros{background:#c8432a;color:#fff;font:400 17px/1 Mochiy,sans-serif;border-radius:16px;min-height:54px;padding:8px 22px}.gros.b{background:#1d7d7c}
+.pap{background:var(--k);border-radius:5px 5px 18px 5px;padding:13px 15px;margin-top:10px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;overflow-wrap:anywhere;user-select:text}
+.pap small{display:block;font-size:14px;margin-bottom:2px}.pap button{background:none;text-decoration:underline;font-size:14px;height:44px;margin:-8px -8px -8px 0;flex:none}
+.astuce{background:#f2dcb4;border-radius:18px;padding:12px 15px;margin-top:16px;font-size:16px}
+/* Promenade */
+#prom{position:fixed;inset:0;z-index:5;background:#f9c784}#prom[hidden]{display:none}#prom canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#sortir{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top));background:var(--papier)}
+#pm{position:absolute;inset:0 0 34%;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:70px 24px 0;pointer-events:none}#pm[hidden]{display:none}#pm button{pointer-events:auto}
+#pm h2{font-size:38px;color:#fff;-webkit-text-stroke:9px var(--encre);paint-order:stroke fill}#pm p{margin:0;background:var(--papier);border-radius:20px;padding:12px 18px;max-width:320px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style></head><body>
+<svg id="piece" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice">
+  <defs><linearGradient id="ciel" x2="0" y2="1"><stop stop-color="var(--ciel1)"/><stop offset="1" stop-color="var(--ciel2)"/></linearGradient>
+  <clipPath id="cv0"><path d="M222 383h72v34q0 12-12 12h-48q-12 0-12-12z"/></clipPath><clipPath id="corpsC"><path d="M84 808c-22-74 32-126 111-126s133 52 111 126q-4 12-20 12H104q-16 0-20-12z"/></clipPath></defs>
+  <rect x="-400" y="-400" width="1200" height="1300" fill="var(--mur)"/>
+  <!-- fenêtre -->
+  <g><rect x="-60" y="-420" width="510" height="742" fill="url(#ciel)"/>
+   <circle class="soleil" cx="318" cy="118" r="34" fill="#fff0a8"/>
+   <g class="etoiles" fill="#fff3cf"><circle cx="40" cy="80" r="2.500"/><circle cx="96" cy="130" r="2"/><circle cx="160" cy="62" r="2.500"/><circle cx="232" cy="96" r="2"/><circle cx="30" cy="196" r="2"/><circle cx="366" cy="200" r="2.500"/><circle cx="250" cy="28" r="2"/></g>
+   <g fill="#fff" opacity=".65"><path d="M34 150q4-22 26-18 10-22 32-10 20-4 22 16 16 2 14 16H30q-8-2 4-4z"/><path d="M238 196q4-16 22-14 12-14 26-2 16 0 16 16z"/></g>
+   <path d="M-60 322v-58q50-34 96-8 48-44 100-10 60-38 108 2 50-34 92 4 60-20 114 12v58z" fill="var(--col1)"/><path d="M-60 322v-30q60-24 120-4 70-26 130 2 70-24 120 0 60-16 140 6v26z" fill="var(--col2)"/>
+   <path d="M262-420v742" stroke="#fff6e4" stroke-width="11"/><path d="M-60 322h510" stroke="#fff6e4" stroke-width="15"/></g>
+  <!-- caisses en bois -->
+  <g><path d="M-60 430h510v150H-60z" fill="var(--bois2)"/><path d="M-60 424h510v16H-60z" fill="var(--bois)"/><path d="M-2 440h13v140H-2zM188 440h15v140h-15zM379 440h13v140h-13z" fill="var(--bois)"/>
+   <g stroke="#5f321b" stroke-width="2.500" opacity=".7"><path d="M11 474h177M203 474h176M11 510h177M203 510h176"/></g>
+   <path d="M222 470h15v76h-15z" fill="#e2593f"/><path d="M238 460h12v86h-12z" fill="#fff6e4"/><path d="M251 476h17v70h-17z" fill="#2a9490"/><path d="M269 466h11v80h-11z" fill="#eab03a"/><path d="M285 469l14-4 20 77-14 4z" fill="#7a4fb0"/><path d="M328 522h38v24h-38zM334 502h28v20h-28z" fill="#e88aa0"/></g>
+  <!-- télé -->
+  <g id="tele" role="button" tabindex="0" aria-label="Télé : lancer le jeu La promenade"><path d="M52 424l8-10h82l8 10" fill="none" stroke="#2b1a22" stroke-width="6"/><rect x="24" y="334" width="154" height="84" rx="8" fill="#2b1a22"/><rect x="30" y="340" width="142" height="72" rx="4" fill="#f9c784"/><path d="M30 396h142v12q0 4-4 4H34q-4 0-4-4z" fill="#8fae3c"/><path d="M118 396v-15q0-5 5-5h28q5 0 5 5v15z" fill="#2f7d4a"/><g transform="translate(48 366)"><ellipse cx="22" cy="18" rx="18" ry="10" fill="#e88a3a"/><circle cx="40" cy="10" r="9" fill="#e88a3a"/><path d="M33 4l1-9 6 5zM42 2l6-6 1 9zM8 14Q-4 4 4-8" fill="#e88a3a"/><path d="M8 14Q-4 4 4-8" fill="none" stroke="#e88a3a" stroke-width="6" stroke-linecap="round"/></g><rect class="lab" x="72" y="402" width="58" height="23" rx="11.500"/><text x="101" y="418.500">Jouer</text></g>
+  <path d="M196 424q-12-34 8-34t8 34z" fill="#7c4526"/><path d="M193 414h22M193 405h22M196 397h16" stroke="#a9683b" stroke-width="3"/>
+  <!-- bocal -->
+  <g id="bocal" role="button" tabindex="0" aria-label="Bocal à mercis" transform="translate(52)"><rect x="210" y="320" width="100" height="120" fill="transparent"/><g id="papiers" clip-path="url(#cv0)"></g><path d="M222 350q0-9 9-9h54q9 0 9 9v67q0 12-12 12h-48q-12 0-12-12z" fill="#e4fbf8" fill-opacity=".38" stroke="#eafffb" stroke-width="3.500"/><path d="M231 354v40" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="227" y="327" width="62" height="16" rx="6" fill="#c98a52"/><rect class="lab" x="223" y="402" width="70" height="23" rx="11.500"/><text x="258" y="418.500">Mercis</text></g>
+  <!-- radio -->
+  <g id="radio" role="button" tabindex="0" aria-label="Radio : l’élan du jour"><g id="poste"><rect x="24" y="452" width="150" height="92" rx="12" fill="#c77f45"/><rect x="33" y="460" width="132" height="42" rx="5" fill="#f2dcb4"/><g stroke="#d3b37c" stroke-width="2"><path d="M33 468h132M33 476h132M33 484h132M33 492h132"/></g><rect x="33" y="507" width="132" height="29" rx="5" fill="#4b291b"/><circle cx="50" cy="521" r="9" fill="#f2dcb4"/><circle cx="148" cy="521" r="9" fill="#f2dcb4"/><path d="M50 521v-7M148 521l5-5" stroke="#4b291b" stroke-width="2.500"/></g><rect class="lab" x="70" y="510" width="58" height="23" rx="11.500"/><text x="99" y="526.500">Radio</text><g class="ondes" fill="#fff6e4"><path d="M170 446v-22l14-4v20a6 5 0 11-3-4v-10l-8 2v18a6 5 0 11-3-4z"/></g></g>
+  <!-- lit -->
+  <path d="M-60 640q120-34 255-34t255 34v264H-60z" fill="#1f6f74"/>
+  <path d="M-40 640q10-52 74-54 74-6 88 34 10 50-40 74-80 20-122-54z" fill="#b9503a"/><path d="M-10 640q40-30 110-28" fill="none" stroke="#96392a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-60 742q60-60 150-46t140-10 220 20v220H-60z" fill="var(--lit)"/>
+  <g fill="none" stroke="#fff6e4" stroke-width="3" opacity=".9"><path d="M-60 782q90-46 190-20t320-26M-60 794q90-46 190-20t320-26M-60 806q90-46 190-20t320-26"/><path d="M-60 838q120-26 250-8t260-20M-60 850q120-26 250-8t260-20"/></g>
+  <ellipse cx="196" cy="817" rx="140" ry="13" fill="var(--lit2)"/>
+  <!-- Mokka -->
+  <g id="mokka" role="button" tabindex="0" aria-label="Caresser Mokka">
+   <g class="queue"><path d="M284 790c52 10 74-22 62-58-8-24-2-38 14-44" fill="none" stroke="#e58a36" stroke-width="29" stroke-linecap="round"/><path d="M348 766l-27-9M349 733l-28 7" stroke="#bf5f1e" stroke-width="9" stroke-linecap="round"/><path d="M352 693q3-4 8-5" stroke="#fff1d9" stroke-width="29" stroke-linecap="round"/></g>
+   <g class="corps"><path d="M84 808c-22-74 32-126 111-126s133 52 111 126q-4 12-20 12H104q-16 0-20-12z" fill="#e58a36"/>
+    <g clip-path="url(#corpsC)" fill="none" stroke="#bf5f1e" stroke-width="10" stroke-linecap="round"><path d="M78 758q28 0 40 22M84 728q28 4 44 26M76 790q20-2 30 12M312 758q-28 0-40 22M306 728q-28 4-44 26M314 790q-20-2-30 12"/></g>
+    <path d="M150 736q45 34 90 0l-6 66q-39 22-78 0z" fill="#fff1d9"/>
+    <g fill="#f6b566"><rect x="134" y="786" width="54" height="36" rx="18"/><rect x="202" y="786" width="54" height="36" rx="18"/></g><path d="M152 812v8M168 812v8M220 812v8M236 812v8" stroke="#a04c17" stroke-width="3" stroke-linecap="round"/></g>
+   <g class="tete">
+    <path d="M114 640l-4-68q0-12 12-6l52 34z" fill="#e58a36"/><path d="M276 640l4-68q0-12-12-6l-52 34z" fill="#e58a36"/><path d="M125 622l-3-37 32 22z" fill="#ffb9a3"/><path d="M265 622l3-37-32 22z" fill="#ffb9a3"/>
+    <path d="M195 592c62 0 98 34 98 79 0 46-44 72-98 72s-98-26-98-72c0-45 36-79 98-79z" fill="#ee9640"/>
+    <g fill="none" stroke="#bf5f1e" stroke-width="9" stroke-linecap="round"><path d="M195 597v29M176 600l4 21M214 600l-4 21M101 660l23 5M101 681l21 0M289 660l-23 5M289 681l-21 0"/></g>
+    <path d="M195 688c15-9 50-1 47 24-3 20-27 30-47 30s-44-10-47-30c-3-25 32-33 47-24z" fill="#fff1d9"/>
+    <g class="ouverts"><ellipse cx="153" cy="668" rx="18" ry="20" fill="#3b1f1a"/><ellipse cx="237" cy="668" rx="18" ry="20" fill="#3b1f1a"/><path d="M140 674a14 13 0 0026 0q-13 9-26 0zM224 674a14 13 0 0026 0q-13 9-26 0z" fill="#9db04a"/><g fill="#fff"><circle cx="160" cy="660" r="6.500"/><circle cx="244" cy="660" r="6.500"/><circle cx="147" cy="672" r="3"/><circle cx="231" cy="672" r="3"/></g></g>
+    <g class="fermes" fill="none" stroke="#3b1f1a" stroke-width="5" stroke-linecap="round"><path d="M136 667q17 17 34 0M220 667q17 17 34 0"/></g>
+    <path d="M186 692h18q5 0 2 5l-8 8q-3 3-6 0l-8-8q-3-5 2-5z" fill="#e0685d"/><path d="M195 706v5q-2 10-14 9M195 711q2 10 14 9" fill="none" stroke="#3b1f1a" stroke-width="3.500" stroke-linecap="round"/>
+    <g fill="#ff8e74" opacity=".55"><ellipse cx="124" cy="698" rx="13" ry="8"/><ellipse cx="266" cy="698" rx="13" ry="8"/></g>
+    <path d="M140 706l-46-5M141 716l-45 8M250 706l46-5M249 716l45 8" stroke="#fff6e4" stroke-width="2.500" stroke-linecap="round"/>
+   </g>
+   <g class="zz"><text x="285" y="610">z</text><text x="297" y="594">z</text><text x="309" y="580">Z</text></g>
+  </g>
+  <rect x="-400" y="322" width="1200" height="600" fill="#10163f" opacity="var(--ombre)" pointer-events="none"/>
+</svg>
+<header><h1 id="salut"></h1><button id="son" aria-label="Couper le son"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="ond" d="M16.500 9q2.500 3 0 6M19 6.500q5 5.500 0 11"/></svg></button></header>
+<div id="bulle" role="status"><b></b><span></span></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="in">
+  <div class="haut"><h2 id="dt">Le bocal à mercis</h2><button class="x" id="ferme" aria-label="Fermer">×</button></div>
+  <form id="f" autocomplete="off"><input id="mot" maxlength="200" placeholder="Aujourd’hui, merci pour…" aria-label="Ton merci" enterkeyhint="done"><button class="gros">Glisser dans le bocal</button></form>
+  <div id="liste"></div>
+  <div class="astuce" id="ast" hidden>Pour garder Mokka : dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Ouvre ensuite l’appli depuis son icône pour remplir ton bocal.</div>
+</div></dialog>
+
+<section id="prom" hidden><canvas id="cv" aria-label="Jeu : La promenade"></canvas>
+  <div id="pm"><h2 id="jt">La promenade</h2><p id="jp">Touche l’écran pour sauter, deux fois pour aller plus haut. Attrape les feuilles et les croquettes !</p><button class="gros" id="go">On y va</button></div>
+  <button class="x" id="sortir" aria-label="Rentrer à la maison">×</button></section>
+<script src="mokka.js"></script>
+<script>{
+const $ = i => document.getElementById(i), M = memoire('mokka-maison-');
+const TONS = ['#ffd0c2','#ffe08a','#bfe8dc','#d9c8f5','#ffc1d4'];
+const mercis = () => M.lire('mercis', []);
+let moment, affiche, reveil = false, dodoT, heurT, retT;
+
+function dire(titre, texte) { const b = $('bulle'); b.children[0].textContent = titre; b.children[1].textContent = texte; b.classList.remove('la'); void b.offsetWidth; b.classList.add('la') }
+function accueil() {
+  const h = new Date().getHours(); moment = h < 5 || h >= 21 ? 'nuit' : h < 10 ? 'matin' : h < 18 ? 'jour' : 'soir';
+  document.body.dataset.h = moment; affiche = jourCle();
+  $('salut').textContent = {nuit:'Bonne nuit Alice', matin:'Bonjour Alice', jour:'Coucou Alice', soir:'Bonsoir Alice'}[moment];
+  $('mokka').classList.toggle('dodo', moment === 'nuit' && !reveil); dire('Le merci du jour', merciDu()); placer();
+}
+// La bulle se pose juste au-dessus de la télé, quelle que soit la taille d'écran.
+function placer() { const k = Math.max(innerWidth/390, innerHeight/844), libre = innerHeight - 522*k; $('bulle').style.bottom = (522*k + Math.max(0, (libre - 250) * .3)) + 'px' }
+addEventListener('resize', placer);
+function bocal() { const n = mercis().length; $('papiers').innerHTML = Array.from({length: Math.min(n, 24)}, (_, i) => `<rect x="${225 + i%4*16 + (i>>2)%2*4}" y="${416 - (i>>2)*11}" width="16" height="12" rx="2" fill="${TONS[i%5]}" stroke="#3b1f1a" stroke-opacity=".25" transform="rotate(${i*37%40-20} ${233+i%4*16} ${422-(i>>2)*11})"/>`).join('') }
+const agir = (id, fn) => { $(id).onclick = fn; $(id).onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e) } } };
+
+agir('mokka', e => {
+  const m = $('mokka'); reveil = true; m.classList.remove('dodo'); m.classList.add('heureux'); Son.ronron(2); if (Math.random() < .3) Son.miaou();
+  const x = e.clientX || innerWidth/2, y = e.clientY || innerHeight*.75;
+  for (let i = 0; i < 5; i++) { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('class','c'); s.innerHTML = '<path d="M12 21C-3 11 4 2 9 4c2 .7 3 2.500 3 2.500S13 4.700 15 4c5-2 12 7-3 17z"/>'; s.style.cssText = `left:${x-14}px;top:${y-24}px;--x:${Math.random()*170-85}px;--a:${Math.random()*80-40}deg;animation-delay:${i*60}ms`; document.body.append(s); setTimeout(() => s.remove(), 1600) }
+  dire('Mokka', COUCOUS[Math.random()*COUCOUS.length|0]);
+  clearTimeout(heurT); heurT = setTimeout(() => m.classList.remove('heureux'), 1900);
+  clearTimeout(retT); retT = setTimeout(() => dire('Le merci du jour', merciDu()), 3500);
+  clearTimeout(dodoT); dodoT = setTimeout(() => { reveil = false; if (moment === 'nuit') m.classList.add('dodo') }, 15000);
+});
+agir('radio', () => {
+  clearTimeout(retT); $('radio').classList.add('joue'); setTimeout(() => $('radio').classList.remove('joue'), 2800);
+  [392,523,659,784,659,880].forEach((f, i) => Son.note(f, .22, 'triangle', .09, f, i*.17)); dire('Radio Mokka, l’élan du jour', elanDu());
+});
+
+/* Bocal à mercis */
+const esc = t => t.replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+function liste() { const m = mercis(); $('liste').innerHTML = m.length ? m.map((p, i) => `<div class="pap" style="--k:${TONS[i%5]}"><div><small>${dateFr(p.j)}</small>${esc(p.t)}</div><button data-i="${i}">Retirer</button></div>`).reverse().join('') : 'Ton bocal est vide pour l’instant. Un petit merci, et il se remplit.'; bocal() }
+agir('bocal', () => { Son.pop(); liste(); $('mot').value = M.lire('brouillon', ''); $('ast').hidden = !surIphone() || installee(); $('dlg').showModal(); $('ferme').focus({preventScroll: true}) });
+$('ferme').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close() };
+$('mot').oninput = () => M.ecrire('brouillon', $('mot').value);
+$('f').onsubmit = e => { e.preventDefault(); const t = $('mot').value.trim(); if (!t) return $('mot').focus();
+  if (!M.ecrire('mercis', [...mercis(), {j: jourCle(), t}])) { $('liste').textContent = 'Ce merci n’a pas pu être gardé ici.'; return }
+  $('mot').value = ''; M.ecrire('brouillon', ''); document.activeElement?.blur(); Son.or(); liste(); clearTimeout(retT); dire('Mokka', 'Bien rangé dans le bocal. Je garde la patte dessus.') };
+$('liste').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Vraiment ?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.ok; b.textContent = 'Retirer' } }, 3000); return } const m = mercis(); m.splice(+b.dataset.i, 1); M.ecrire('mercis', m); liste() };
+
+const majSon = () => { $('ond').setAttribute('d', Son.actif ? 'M16.500 9q2.500 3 0 6M19 6.500q5 5.500 0 11' : 'M17 9.500l5 5M22 9.500l-5 5'); $('son').setAttribute('aria-label', Son.actif ? 'Couper le son' : 'Remettre le son') };
+Son.actif = M.lire('son', true); majSon(); $('son').onclick = () => { Son.actif = !Son.actif; M.ecrire('son', Son.actif); majSon(); Son.pop() };
+
+/* La promenade */
+const cv = $('cv'), g = cv.getContext('2d'), E = '#3b1f1a'; let L, H, S, J = null, rid, der, dec = 0;
+function taille() { const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); L = r.width; H = r.height; cv.width = L*k; cv.height = H*k; g.setTransform(k,0,0,k,0,0); S = H * .74; dessin() }
+const ro = new ResizeObserver(() => { if (!$('prom').hidden) taille() }); ro.observe(cv);
+agir('tele', () => { Son.pop(); $('prom').hidden = false; $('pm').hidden = false; taille() });
+$('sortir').onclick = () => { J = null; cancelAnimationFrame(rid); $('prom').hidden = true; accueil() };
+$('go').onclick = () => { J = {y: 0, v: 0, sauts: 0, t: 0, d: 0, f: 0, obs: [], bon: [], po: 1.4, pb: .7, pts: []}; $('pm').hidden = true; cancelAnimationFrame(rid); der = performance.now(); rid = requestAnimationFrame(tour); Son.miaou() };
+function saut() { if (J && J.sauts < 2) { J.v = J.sauts ? -700 : -830; J.sauts++; Son.saut() } }
+cv.onpointerdown = saut; addEventListener('keydown', e => { if (J && (e.key === ' ' || e.key === 'ArrowUp') && !e.repeat) { e.preventDefault(); saut() } });
+function tour(n) {
+  if (!J) return; const dt = Math.min(.034, (n - der)/1000); der = n;
+  const vit = Math.min(500, 235 + J.t*4.5); J.t += dt; J.d += vit*dt; dec += vit*dt;
+  J.v += 2300*dt; J.y = Math.min(0, J.y + J.v*dt); if (J.y === 0 && J.v > 0) { J.v = 0; J.sauts = 0 }
+  if ((J.po -= dt) < 0) { J.po = 1.25 + Math.random()*1.1; const pot = Math.random() < .35; J.obs.push(pot ? {k:'p', x:L+50, w:38, h:44} : {k:'h', x:L+50, w:54+Math.random()*46, h:38+Math.random()*26}) }
+  if ((J.pb -= dt) < 0) { J.pb = .6 + Math.random()*.7; J.bon.push({k: Math.random() < .2 ? 'c' : 'f', x:L+30, y: 46 + Math.random()*130, a: Math.random()*6}) }
+  for (const o of J.obs) o.x -= vit*dt; for (const b of J.bon) { b.x -= vit*dt; b.a += dt*2 }
+  const cx = L*.27, cy = -J.y;
+  for (const b of J.bon) if (!b.fin && Math.abs(b.x - cx - 8) < 48 && Math.abs(b.y - cy - 34) < 44) { b.fin = 1; const p = b.k === 'c' ? 5 : 1; J.f += p; p > 1 ? Son.or() : Son.pop(); J.pts.push({x: b.x, y: S - b.y, s: '+' + p, t: 0}) }
+  const choc = J.obs.some(o => o.x < cx + 30 && o.x + o.w > cx - 24 && cy < o.h - 12);
+  J.obs = J.obs.filter(o => o.x > -130); J.bon = J.bon.filter(b => !b.fin && b.x > -40); J.pts = J.pts.filter(p => (p.t += dt) < .7);
+  dessin(); if (choc) return fini(); rid = requestAnimationFrame(tour);
+}
+function fini() { Son.ouille(); const s = J.f + Math.floor(J.d/100), r = M.lire('record', 0); M.ecrire('record', Math.max(r, s)); $('jt').textContent = s > r ? 'Nouveau record !' : 'Pause feuilles'; $('jp').textContent = `${s} point${s > 1 ? 's' : ''} de promenade. ` + (s > r ? 'Mokka réclame une croquette.' : `Ton record : ${r}.`); $('go').textContent = 'Repartir'; $('pm').hidden = false; J = null }
+const ell = (x,y,a,b,c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x,y,a,b,0,0,7); g.fill() };
+const poly = (p, c) => { g.fillStyle = c; g.beginPath(); p.forEach(q => g.lineTo(...q)); g.fill() };
+function feuille(x, y, s, a, c) { g.save(); g.translate(x,y); g.rotate(a); g.scale(s,s); g.fillStyle = c; g.beginPath(); g.moveTo(0,-14); g.bezierCurveTo(18,-8,12,12,0,12); g.bezierCurveTo(-12,12,-18,-8,0,-14); g.fill(); g.strokeStyle = '#7c3016'; g.lineWidth = 2; g.beginPath(); g.moveTo(0,-7); g.lineTo(0,18); g.stroke(); g.restore() }
+function coureur(x, y, t, air) {
+  g.save(); g.translate(x, y); if (air) g.rotate(Math.max(-.22, Math.min(.25, J.v/2600))); g.lineCap = 'round'; g.lineJoin = 'round';
+  const o = '#e58a36', f = '#bf5f1e', p = '#fff1d9', c = t*15, j = (px, ph, col) => { const d = air ? (px < 0 ? -15 : 15) : Math.sin(c + ph)*14; g.strokeStyle = col; g.lineWidth = 13; g.beginPath(); g.moveTo(px, -30); g.lineTo(px + d, -8 - (air ? 4 : Math.max(0, Math.cos(c + ph))*7)); g.stroke(); ell(px + d + 2, -7 - (air ? 4 : Math.max(0, Math.cos(c + ph))*7), 8, 6, p) };
+  if (!air) g.translate(0, -Math.abs(Math.sin(c))*3);
+  j(-24, 2.600, '#cf7628'); j(20, 3.700, '#cf7628');
+  const q = Math.sin(t*6)*7; g.strokeStyle = o; g.lineWidth = 14; g.beginPath(); g.moveTo(-36,-42); g.bezierCurveTo(-62,-50,-50+q,-78,-60+q,-94); g.stroke(); g.strokeStyle = p; g.beginPath(); g.moveTo(-59+q,-90); g.lineTo(-60+q,-94); g.stroke();
+  ell(-2,-41,42,23,o); ell(0,-28,28,9,'#f6b566'); g.strokeStyle = f; g.lineWidth = 6; for (const k of [-26,-13,0]) { g.beginPath(); g.moveTo(k,-60+Math.abs(k+10)*.18); g.quadraticCurveTo(k+6,-50,k+1,-40); g.stroke() }
+  g.strokeStyle = '#2b1a22'; g.lineWidth = 5; g.beginPath(); g.moveTo(14,-62); g.quadraticCurveTo(24,-44,15,-24); g.stroke();
+  j(-17, 0, o); j(27, 1, o);
+  poly([[22,-74],[24,-101],[42,-84]], o); poly([[46,-84],[64,-98],[64,-72]], o); poly([[27,-80],[28,-93],[37,-84]], '#ffb9a3');
+  ell(43,-64,27,23,'#ee9640'); ell(55,-55,14,10,p); g.strokeStyle = f; g.lineWidth = 5; for (const k of [34,42,50]) { g.beginPath(); g.moveTo(k,-84); g.lineTo(k+1,-76); g.stroke() }
+  ell(39,-65,5,6.500,E); ell(59,-65,4.500,6.500,E); ell(41,-68,2,2,'#fff'); ell(61,-68,2,2,'#fff'); ell(54,-58,3.500,2.600,'#e0685d'); g.restore();
+}
+function dessin() {
+  if (!L) return; const ci = g.createLinearGradient(0,0,0,S); ci.addColorStop(0,'#f79a6b'); ci.addColorStop(1,'#ffe5ab'); g.fillStyle = ci; g.fillRect(0,0,L,H); ell(L*.74, S*.34, 44, 44, '#fff3c4');
+  const A = ['#d9772e','#c2452d','#e8a531','#b4552a'];
+  for (let i = -1; i < L/150 + 1; i++) { const n = i + Math.floor(dec*.25/150), x = i*150 - (dec*.25 % 150) + 70, h = 150 + (n*53 % 60), q = ((n % 4) + 4) % 4; g.fillStyle = '#8a4b2c'; g.fillRect(x-8, S-h, 16, h); ell(x, S-h-10, 64, 58, A[q]); ell(x-30, S-h+18, 40, 34, A[q]); ell(x+32, S-h+20, 42, 34, A[q]) }
+  g.fillStyle = '#c99a5b'; g.fillRect(0, S-92, L, 92); g.fillStyle = '#a97a42'; for (let y = S-78; y < S; y += 17) g.fillRect(0, y, L, 4); for (let x = -(dec*.6 % 130); x < L; x += 130) g.fillRect(x, S-98, 12, 98);
+  g.fillStyle = '#8fae3c'; g.fillRect(0, S-10, L, H-S+10); g.fillStyle = '#7a9832'; for (let i = -1; i < L/90 + 1; i++) ell(i*90 - (dec % 90) + 40, S+16, 30, 5, '#7a9832'); g.fillStyle = '#6b4a35'; g.fillRect(0, S+40, L, H);
+  for (let i = -1; i < L/62 + 1; i++) { const n = i + Math.floor(dec/62); feuille(i*62 - (dec % 62) + 20, S + 22 + (n*29 % 60), .75, n*1.7, A[((n%4)+4)%4]) }
+  if (J) {
+    for (const o of J.obs) if (o.k === 'h') { g.fillStyle = '#2f7d4a'; g.beginPath(); g.roundRect ? g.roundRect(o.x, S-o.h, o.w, o.h+4, 9) : g.rect(o.x, S-o.h, o.w, o.h+4); g.fill(); for (let k = 0; k < o.w*o.h/190; k++) ell(o.x + 8 + (k*37 % (o.w-16)), S - o.h + 10 + (k*23 % (o.h-14)), 4, 3, k%2 ? '#3f9a5c' : '#22643a'); for (let k = 8; k < o.w; k += 15) feuille(o.x + k, S - o.h - 1, .62, k, A[k%4]) }
+      else { ell(o.x+19, S-34, 21, 15, '#3f9a5c'); ell(o.x+11, S-44, 8, 8, '#e2492f'); ell(o.x+28, S-42, 8, 8, '#ffe08a'); poly([[o.x,S-28],[o.x+38,S-28],[o.x+31,S+3],[o.x+7,S+3]], '#b9503a'); g.fillStyle = '#d4694f'; g.fillRect(o.x-3, S-31, 44, 8) }
+    for (const b of J.bon) b.k === 'f' ? feuille(b.x, S-b.y, 1.150, Math.sin(b.a)*.6, '#c2301f') : (ell(b.x, S-b.y, 17, 17, '#fff6e4'), g.save(), g.translate(b.x, S-b.y), g.rotate(b.a), ell(0,0,12,6,'#a9683b'), ell(0,0,6,12,'#a9683b'), g.restore());
+  }
+  ell(L*.27, S+3, 40, 6, '#3b1f1a33'); coureur(L*.27, S + 2 + (J?.y || 0), J?.t || 0, !!J && J.y < 0);
+  if (!J) return; g.font = '30px Mochiy'; g.lineWidth = 8; g.lineJoin = 'round'; g.strokeStyle = E; g.fillStyle = '#fff'; g.textAlign = 'left'; const s = J.f + Math.floor(J.d/100), hy = Math.max(48, H*.085); g.strokeText(s, 20, hy); g.fillText(s, 20, hy);
+  g.textAlign = 'center'; g.font = '22px Mochiy'; for (const p of J.pts) { g.globalAlpha = 1 - p.t/.7; g.strokeText(p.s, p.x, p.y - p.t*60); g.fillText(p.s, p.x, p.y - p.t*60); g.globalAlpha = 1 }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { der = performance.now(); if (!J && $('prom').hidden) accueil() } });
+accueil(); bocal(); window.mokkaTest = () => J;
+}</script></body></html>
